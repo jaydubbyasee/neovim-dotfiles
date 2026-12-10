@@ -21,8 +21,12 @@ require('blink.cmp').setup({
     nerd_font_variant = 'mono'
   },
 
-  -- Configure keymaps (this uses the 'default' preset)
-  keymap = { preset = 'default' },
+  -- 'super-tab': <Tab> accepts the selected item (or jumps to the next
+  -- snippet placeholder), <S-Tab> jumps back. <C-y> kept from 'default'.
+  keymap = {
+    preset = 'super-tab',
+    ['<C-y>'] = { 'select_and_accept', 'fallback' },
+  },
 
   -- Define sources for completion
   sources = {
